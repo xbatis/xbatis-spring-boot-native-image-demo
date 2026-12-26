@@ -31,7 +31,7 @@ public class TestController {
     private final User2Mapper user2Mapper;
 
     @GetMapping({"/"})
-    public User test() {
+    public List<UserVo> test() {
         var dto = new User();
         var id = System.nanoTime() + ThreadLocalRandom.current().nextLong(0, 1000000000);
         dto.setId(id); // 仅用于测试
@@ -85,7 +85,7 @@ public class TestController {
 
         var res14 = QueryChain.of(userMapper).eq(User::getId, id).returnType(UserVo.class).get();
         System.out.println("res14" + res14);
-        return res14;
+        return QueryChain.of(userMapper).returnType(UserVo.class).list();
     }
 
     @GetMapping("/delAll")
