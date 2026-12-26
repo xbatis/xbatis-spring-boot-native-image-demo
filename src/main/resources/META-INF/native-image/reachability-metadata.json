@@ -5,7 +5,9 @@
       "methods": [
         {
           "name": "<init>",
-          "parameterTypes": ["java.lang.String"]
+          "parameterTypes": [
+            "java.lang.String"
+          ]
         }
       ]
     }
