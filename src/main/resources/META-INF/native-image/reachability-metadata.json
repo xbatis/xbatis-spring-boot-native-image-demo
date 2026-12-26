@@ -1,12 +1,6 @@
 {
   "reflection": [
     {
-      "type": "cn.xbatis.nativeImage.VO.UserVo2",
-      "allPublicConstructors": true,
-      "allPublicMethods": true,
-      "allDeclaredFields": true
-    },
-    {
       "type": "org.apache.ibatis.logging.stdout.StdOutImpl",
       "methods": [
         {
