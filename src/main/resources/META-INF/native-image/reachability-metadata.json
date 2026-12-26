@@ -5,6 +5,15 @@
       "allPublicConstructors": true,
       "allPublicMethods": true,
       "allDeclaredFields": true
+    },
+    {
+      "type": "org.apache.ibatis.logging.stdout.StdOutImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": ["java.lang.String"]
+        }
+      ]
     }
   ],
   "resources": [
