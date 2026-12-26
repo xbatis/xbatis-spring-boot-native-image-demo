@@ -1,16 +1,5 @@
 {
   "reflection": [
-    {
-      "type": "org.apache.ibatis.logging.stdout.StdOutImpl",
-      "methods": [
-        {
-          "name": "<init>",
-          "parameterTypes": [
-            "java.lang.String"
-          ]
-        }
-      ]
-    }
   ],
   "resources": [
     {
