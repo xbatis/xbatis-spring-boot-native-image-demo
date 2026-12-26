@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="cn.xbatis.nativeImage.mapper.UserMapper">
+
+    <select id="selectAll" resultType="cn.xbatis.nativeImage.PO.User">
+        select * from t_user
+    </select>
+
+    <!-- 单个参数时，使用这个 -->
+    <select id="selectCustomSql">
+        select ${selectScript} from ${fromScript}
+        <where>${whereScript}</where>
+    </select>
+
+    <!-- 不指定参数名（@Param("WHERE")）时，使用这个 -->
+    <select id="selectCustomSql2">
+        select * from t_user t
+        <where>${whereScript}</where>
+    </select>
+</mapper>

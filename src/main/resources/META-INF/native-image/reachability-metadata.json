@@ -1,0 +1,21 @@
+{
+  "reflection": [
+    {
+      "type": "cn.xbatis.nativeImage.VO.UserVo2",
+      "allPublicConstructors": true,
+      "allPublicMethods": true,
+      "allDeclaredFields": true
+    }
+  ],
+  "resources": [
+    {
+      "glob": "application.properties"
+    },
+    {
+      "glob": "application-dev.properties"
+    },
+    {
+      "glob": "sql/init.sql"
+    }
+  ]
+}
