@@ -12,11 +12,21 @@
 
 ### 编译可执行文件
 
+> linux 下执行
+
+```cmd
+./target/xbatis-spring-boot-native-image-demo
+```
+
 > windows wsl 为例执行下面脚本
 
 ```cmd
 sudo apt update
 sudo apt install build-essential zlib1g-dev
+```
+
+```cmd
+./target/xbatis-spring-boot-native-image-demo
 ```
 
 - 建议 WSL 编译执行文件 build-wsl.sh
