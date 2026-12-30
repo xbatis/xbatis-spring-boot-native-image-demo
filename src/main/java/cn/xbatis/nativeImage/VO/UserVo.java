@@ -10,7 +10,6 @@ import cn.xbatis.nativeImage.enums.UserEnum;
 @ResultEntity(User.class)
 public record UserVo(
 
-
         Long id,
 
         Long version,
