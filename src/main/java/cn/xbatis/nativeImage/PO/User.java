@@ -2,10 +2,7 @@ package cn.xbatis.nativeImage.PO;
 
 
 import cn.xbatis.db.IdAutoType;
-import cn.xbatis.db.annotations.Table;
-import cn.xbatis.db.annotations.TableField;
-import cn.xbatis.db.annotations.TableId;
-import cn.xbatis.db.annotations.Version;
+import cn.xbatis.db.annotations.*;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -33,7 +30,8 @@ public class User {
      * 创建者
      */
     @JsonIgnore
-    @TableField(defaultValue = "123")
+    @TableField()
+    @ColumnDefinition(defaultValue = "'1236'")
     protected String createdBy;
     /**
      * 修改人

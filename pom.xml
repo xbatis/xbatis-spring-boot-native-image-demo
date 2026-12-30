@@ -6,14 +6,14 @@
     <groupId>cn.xbatis</groupId>
     <artifactId>xbatis-spring-boot-native-image-demo</artifactId>
     <version>1.0.0</version>
-    <name>${project.artifactId}</name>
+    <name>xbatis-spring-boot-native-image-demo</name>
     <description>native-image编译示例</description>
 
     <properties>
         <java.version>17</java.version>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
-        <xbatis.version>1.10.16</xbatis.version>
+        <xbatis.version>1.10.17</xbatis.version>
     </properties>
 
     <dependencyManagement>
@@ -21,7 +21,7 @@
             <dependency>
                 <groupId>cn.xbatis</groupId>
                 <artifactId>xbatis-spring-boot-parent</artifactId>
-                <version>${xbatis.version}-spring-boot3</version>
+                <version>${xbatis.version}-spring-boot4</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -37,6 +37,16 @@
         <dependency>
             <groupId>cn.xbatis</groupId>
             <artifactId>xbatis-spring-boot-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.xbatis</groupId>
+            <artifactId>xbatis-datasource-routing</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.xbatis</groupId>
+            <artifactId>xbatis-ddl-auto</artifactId>
         </dependency>
 
         <dependency>
@@ -61,6 +71,11 @@
             <groupId>com.zaxxer</groupId>
             <artifactId>HikariCP</artifactId>
         </dependency>
+
+        <dependency>
+            <groupId>p6spy</groupId>
+            <artifactId>p6spy</artifactId>
+        </dependency>
     </dependencies>
 
     <build>
@@ -84,12 +99,20 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
                     <proc>full</proc>
+                    <parameters>true</parameters>
                     <annotationProcessorPaths>
                         <path>
                             <groupId>org.projectlombok</groupId>

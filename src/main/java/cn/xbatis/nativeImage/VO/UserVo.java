@@ -1,16 +1,27 @@
 package cn.xbatis.nativeImage.VO;
 
-import cn.xbatis.db.annotations.Fetch;
+import cn.xbatis.db.annotations.NestedResultEntity;
+import cn.xbatis.db.annotations.PutEnumValue;
 import cn.xbatis.db.annotations.ResultEntity;
 import cn.xbatis.nativeImage.PO.User;
-import lombok.Data;
-import lombok.ToString;
+import cn.xbatis.nativeImage.enums.UserEnum;
 
-@Data
+
 @ResultEntity(User.class)
-@ToString(callSuper = true)
-public class UserVo extends User {
+public record UserVo(
 
-    @Fetch(property = Fields.id, target = User.class, targetProperty = Fields.id)
-    private User user;
+
+        Long id,
+
+        Long version,
+
+        String modifiedBy,
+
+        @PutEnumValue(property = User.Fields.version, target = UserEnum.class)
+        String userEnum,
+
+        @NestedResultEntity
+        User user
+) {
+
 }

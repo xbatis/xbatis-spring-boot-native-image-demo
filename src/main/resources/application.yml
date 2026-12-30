@@ -1,0 +1,17 @@
+spring:
+  ds:
+    aop:
+      enabled: true
+      order: 1
+    p6spy: false
+    jdbc-config-decrypt: false
+    primary: master
+    routing:
+      master:
+        name: master
+        type: com.zaxxer.hikari.HikariDataSource
+        url: jdbc:h2:mem:testdb;DATABASE_TO_UPPER=false;DB_CLOSE_DELAY=-1;INIT=RUNSCRIPT FROM 'classpath:sql/init.sql'
+        username: sa
+        hikari:
+          minimum-idle: 1
+          maximum-pool-size: 10

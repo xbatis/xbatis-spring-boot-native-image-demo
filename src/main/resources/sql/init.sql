@@ -1,12 +1,11 @@
-CREATE TABLE if not exists "t_user" (
-    "id" int8 NOT NULL,
-    "created_by" text NOT NULL DEFAULT '',
-    "created_time" timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-    "deleted" bool,
-    "modified_by" text NOT NULL DEFAULT '',
-    "modified_time" timestamp(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-    "version" int8,
-    "name" text,
-    "age" int4,
-    PRIMARY KEY ("id")
+CREATE TABLE IF NOT EXISTS t_user (
+  created_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  modified_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  created_by VARCHAR(255) DEFAULT '1236',
+  modified_by VARCHAR(255) DEFAULT 1234,
+  version BIGINT DEFAULT 1,
+  deleted BOOLEAN,
+  id BIGINT NOT NULL PRIMARY KEY,
+  name VARCHAR(255),
+  age INTEGER
 );

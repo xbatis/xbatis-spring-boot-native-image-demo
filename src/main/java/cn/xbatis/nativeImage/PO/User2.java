@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @Data
-@Table("t_user")
+@Table("t_user2")
 public class User2 {
 
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
@@ -31,7 +31,7 @@ public class User2 {
      * 创建者
      */
     @JsonIgnore
-    @TableField(defaultValue = "123")
+    @TableField(defaultValue = "1236")
     protected String createdBy;
     /**
      * 修改人
